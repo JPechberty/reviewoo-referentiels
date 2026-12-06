@@ -1,8 +1,7 @@
 # Catalogue officiel Reviewoo — BTS SIO SLAM
 
-Compétences et parcours utilisés par [Reviewoo](https://github.com/studoo-app/reviewoo), l'outil
-d'auto-audit formatif de dépôts d'étudiants. Ce dépôt ne contient que des fichiers YAML : il se maintient
-à son rythme, sans nouvelle version du moteur.
+Compétences et parcours utilisés par Reviewoo, l'outil d'auto-audit formatif de dépôts d'étudiants. Ce
+dépôt ne contient que des fichiers YAML : il se maintient à son rythme, sans nouvelle version du moteur.
 
 - **Public** : étudiants de 1re année de BTS SIO, option SLAM.
 - **Langages** : PHP et Java.
@@ -19,7 +18,7 @@ Dans Reviewoo (version 0.7.0 ou plus récente, voir `moteur_min` dans `catalogue
 - **CLI** :
 
   ```bash
-  reviewoo catalogue source --depot https://github.com/studoo-app/reviewoo-referentiels --branche main
+  reviewoo catalogue source --depot https://github.com/JPechberty/reviewoo-referentiels --branche main
   reviewoo catalogue telecharger
   reviewoo referentiel list
   ```

@@ -1,8 +1,7 @@
 # Valide le catalogue à chaque push et pull request : un catalogue invalide ne doit jamais
 # atteindre la branche suivie par Reviewoo. La validation est celle du moteur lui-même
-# (« reviewoo catalogue valider »), disponible à partir de la version indiquée ci-dessous.
-#
-# À ACTIVER quand le moteur 0.7.0 sera publié (la commande n'existe pas avant).
+# (« reviewoo catalogue valider »), lancée depuis son image publique, disponible à partir de la
+# version indiquée ci-dessous.
 name: Valider le catalogue
 
 on:
@@ -25,17 +24,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Installer le binaire Reviewoo
+      - name: Valider le catalogue
         shell: bash
         run: |
           set -euo pipefail
-          base="https://github.com/studoo-app/reviewoo/releases/download/v${REVIEWOO_VERSION}"
-          archive="reviewoo_${REVIEWOO_VERSION}_linux_amd64.tar.gz"
-          curl -fsSLO "${base}/${archive}"
-          curl -fsSLO "${base}/checksums.txt"
-          grep " ${archive}\$" checksums.txt | sha256sum -c -
-          tar -xzf "${archive}" reviewoo
-          ./reviewoo version
-
-      - name: Valider le catalogue
-        run: ./reviewoo catalogue valider .
+          docker run --rm --network none -v "$PWD:/catalogue:ro" \
+            "ghcr.io/studoo-app/reviewoo:${REVIEWOO_VERSION}" catalogue valider /catalogue
