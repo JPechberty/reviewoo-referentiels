@@ -4,7 +4,7 @@
 schema: reviewoo/catalogue/v1
 id: reviewoo-bts-sio-slam
 libelle: "Catalogue officiel Reviewoo — BTS SIO SLAM"
-moteur_min: "0.7.0"
+moteur_min: "0.6.0"
 niveau_par_defaut: bts-sio1-s2
 
 # Libellé de chaque groupe de compétences dans le formulaire, par préfixe d'identifiant
