@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : un point d'entrée qui choisit le traitement. Choix par défaut : lire
+# l'URL pour un lien ou une redirection ne compte pas.
+schema: reviewoo/competence/v4
+id: web-routage
+revision: 3
+libelle: "Point d'entrée et routage"
+description: "Point d'entrée unique (index.php) et routeur simple vers les contrôleurs."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Faire passer toutes les requêtes par un point d'entrée unique qui choisit le traitement selon
+    l'URL ou un paramètre, et gérer les routes inconnues.
+  criteres_inclusion:
+    - "Point d'entrée qui choisit le traitement à exécuter selon l'URL ou un paramètre de route (action, page, route)."
+  criteres_exclusion:
+    - "Lecture de l'URL pour construire un lien ou une redirection, sans choix de traitement."
+    - "Routage d'un framework installé (vendor/)."
+  preuves_implementation:
+    - "Table ou switch des routes avec un cas par défaut."
+    - "Réponse 404 pour une route inconnue."
+  contre_indices:
+    - "Route inconnue qui produit une page blanche ou une erreur PHP."
+    - "Paramètre de route utilisé sans contrôle (include d'un nom de fichier saisi)."
+
+
+test:
+  cible: "Vérifier que chaque route mène au bon traitement et qu'une route inconnue est gérée."
+  aspects:
+    - id: routes
+      libelle: "Routes résolues"
+      cible: "Chaque action ou URL prévue déclenche le traitement attendu."
+      poids: 2
+    - id: parametres-url
+      libelle: "Paramètres d'URL"
+      cible: "Les paramètres de route sont extraits, convertis et transmis correctement."
+      poids: 1
+    - id: route-inconnue
+      libelle: "Route inconnue"
+      cible: "Une action inconnue renvoie une page d'erreur 404, ni une erreur PHP ni une page blanche."
+      poids: 1
+  exemples_attendus:
+    - "afficher un événement par son identifiant, avec un identifiant inexistant"

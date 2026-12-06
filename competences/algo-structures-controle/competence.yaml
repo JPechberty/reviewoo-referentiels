@@ -1,0 +1,44 @@
+# Compétence de CONTEXTE large : toute condition ou boucle du projet.
+schema: reviewoo/competence/v4
+id: algo-structures-controle
+revision: 4
+libelle: "Structures de contrôle"
+description: "Conditions (if, match ou switch) et boucles (for, while, foreach ou for-each)."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Écrire des conditions et des boucles qui traitent chaque cas, s'arrêtent au bon moment et gèrent
+    les valeurs limites.
+  criteres_inclusion:
+    - "Condition (if, switch, match) ou boucle (for, while, foreach) dans le code du projet."
+  criteres_exclusion:
+    - "Condition ou boucle présente uniquement dans un commentaire ou dans le JavaScript d'une page."
+  preuves_implementation:
+    - "Chaque branche d'une condition produit un résultat distinct et vérifiable."
+    - "Boucle bornée par une condition d'arrêt claire."
+  contre_indices:
+    - "Cas non traité (else ou default absent quand il est nécessaire)."
+    - "Borne décalée d'une unité (< au lieu de <=)."
+
+
+test:
+  cible: "Vérifier que chaque branche et chaque boucle produit le bon résultat, y compris aux bornes."
+  aspects:
+    - id: branches
+      libelle: "Branches correctes"
+      cible: "Chaque cas d'une condition ou d'un match produit le résultat attendu."
+      poids: 2
+    - id: bornes
+      libelle: "Bornes respectées"
+      cible: "Les valeurs limites (égalité, zéro, dernier élément) sont traitées correctement."
+      poids: 2
+    - id: boucles
+      libelle: "Boucles maîtrisées"
+      cible: "Les boucles s'arrêtent et effectuent exactement le nombre d'itérations prévu."
+      poids: 1
+  exemples_attendus:
+    - "attribuer une mention selon une note, bornes incluses"

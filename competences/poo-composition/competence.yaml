@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : un objet qui en connaît un autre du projet. Choix par défaut : un
+# attribut de type du langage ou de bibliothèque (PDO, Connection, Scanner, String) ne compte pas.
+schema: reviewoo/competence/v4
+id: poo-composition
+revision: 4
+libelle: "Associations entre objets"
+description: "Objets qui communiquent : associations, agrégations et compositions issues du diagramme de classes."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Faire collaborer des objets : un objet en connaît d'autres (association, agrégation,
+    composition) et leur délègue une partie du travail, y compris à travers une collection.
+  criteres_inclusion:
+    - "Attribut d'une classe du projet dont le type est une autre classe du projet, seule ou dans une collection."
+  criteres_exclusion:
+    - "Attribut d'un type du langage ou d'une bibliothèque (PDO, Connection, Scanner, String, DateTime)."
+    - "Collection de types du langage (List<String>, tableau de chaînes)."
+  preuves_implementation:
+    - "Méthode qui délègue une partie du travail à l'objet associé."
+    - "Méthodes d'ajout et de retrait pour une association multiple."
+  contre_indices:
+    - "Collection interne exposée et modifiable depuis l'extérieur."
+    - "Objet associé recréé à chaque appel au lieu d'être conservé."
+
+
+test:
+  cible: "Vérifier qu'un objet délègue correctement aux objets associés et que les associations multiples restent cohérentes."
+  aspects:
+    - id: delegation
+      libelle: "Délégation"
+      cible: "L'objet obtient son résultat en appelant les objets qui lui sont associés."
+      poids: 2
+    - id: association-multiple
+      libelle: "Association multiple"
+      cible: "Une association vers plusieurs objets se gère par une collection : ajout, retrait et parcours restent cohérents."
+      poids: 2
+    - id: coherence
+      libelle: "Cohérence de l'ensemble"
+      cible: "Ajouter ou retirer un objet associé maintient un état cohérent de l'ensemble."
+      poids: 1
+  exemples_attendus:
+    - "une commande composée de lignes, dont le total suit les ajouts et retraits"

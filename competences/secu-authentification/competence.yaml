@@ -1,0 +1,47 @@
+# Compétence de CONTEXTE : un traitement de connexion ou d'inscription met la compétence en jeu,
+# même sans hachage. Choix par défaut : le mot de passe de la base de données dans la configuration
+# ne compte pas.
+schema: reviewoo/competence/v4
+id: secu-authentification
+revision: 3
+libelle: "Authentification"
+description: "Inscription et connexion avec des mots de passe hachés (password_hash, password_verify)."
+langages: [php]
+
+referentiel:
+  bloc: B3
+
+contrat_detection:
+  intention_pedagogique: >-
+    Protéger les comptes : ne stocker que des mots de passe hachés, vérifier les identifiants à la
+    connexion et refuser les doublons à l'inscription.
+  criteres_inclusion:
+    - "Formulaire ou traitement de connexion ou d'inscription qui manipule le mot de passe d'un utilisateur."
+  criteres_exclusion:
+    - "Mot de passe de connexion à la base de données dans la configuration."
+    - "Mot de passe cité seulement dans un commentaire."
+  preuves_implementation:
+    - "password_hash à l'inscription et password_verify à la connexion."
+    - "Même message d'échec pour un compte inconnu et pour un mauvais mot de passe."
+  contre_indices:
+    - "Mot de passe stocké en clair, ou haché par md5 ou sha1."
+    - "Comparaison directe du mot de passe saisi avec celui de la base."
+
+
+test:
+  cible: "Vérifier que les mots de passe sont hachés et que la connexion n'accepte que des identifiants valides."
+  aspects:
+    - id: hachage
+      libelle: "Hachage des mots de passe"
+      cible: "Le mot de passe stocké est un hash produit par password_hash, jamais le mot de passe en clair."
+      poids: 3
+    - id: verification
+      libelle: "Vérification"
+      cible: "La connexion réussit avec le bon mot de passe et échoue avec un mauvais ou un compte inexistant."
+      poids: 2
+    - id: compte-unique
+      libelle: "Compte unique"
+      cible: "L'inscription refuse un identifiant ou un e-mail déjà utilisé."
+      poids: 1
+  exemples_attendus:
+    - "créer un compte, se connecter avec le bon puis un mauvais mot de passe"

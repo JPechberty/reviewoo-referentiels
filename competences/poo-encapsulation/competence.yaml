@@ -1,0 +1,51 @@
+# Compétence de CONTEXTE : une classe qui porte un état met l'encapsulation en jeu, même si ses
+# attributs sont publics. Le contrat ne juge pas la qualité du code : ce sont les tests qui révèlent
+# le manque.
+schema: reviewoo/competence/v4
+id: poo-encapsulation
+revision: 5
+libelle: "Encapsulation"
+description: "Visibilité des membres, accesseurs et invariants d'un objet."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Protéger l'état d'un objet : il ne doit pouvoir être lu et modifié que par ses propres méthodes, qui
+    garantissent qu'il reste toujours valide.
+  criteres_inclusion:
+    - "Classe du projet qui déclare au moins un attribut d'instance, quelle que soit sa visibilité."
+  criteres_exclusion:
+    - "Classe sans attribut d'instance : uniquement des constantes, des membres statiques ou des méthodes."
+    - "Interface, énumération ou trait sans attribut d'instance."
+    - "Classe de test, ou classe fournie par une bibliothèque ou un framework."
+    - "Mot class présent uniquement dans un commentaire, une chaîne ou du HTML."
+  preuves_implementation:
+    - "Attributs privés ou protégés, lus par des accesseurs."
+    - "Setters ou méthodes qui refusent une valeur invalide (exception, valeur inchangée)."
+    - "Constructeur qui établit un état valide dès la création."
+  contre_indices:
+    - "Attributs publics modifiables directement depuis l'extérieur."
+    - "Setter qui accepte n'importe quelle valeur sans contrôle."
+    - "Accesseur qui renvoie une collection interne modifiable."
+
+
+test:
+  cible: "Vérifier qu'un objet ne peut pas être placé dans un état invalide depuis l'extérieur."
+  aspects:
+    - id: visibilite
+      libelle: "Visibilité"
+      cible: "Les attributs internes sont privés ou protégés et lus par des accesseurs."
+      poids: 1
+    - id: invariants
+      libelle: "Invariants"
+      cible: "Les setters et méthodes refusent les valeurs qui violeraient les règles de l'objet."
+      poids: 2
+    - id: operations-metier
+      libelle: "Opérations métier"
+      cible: "Les opérations exposées maintiennent un état cohérent."
+      poids: 1
+  exemples_attendus:
+    - "un compte dont le solde ne peut devenir négatif par débit"

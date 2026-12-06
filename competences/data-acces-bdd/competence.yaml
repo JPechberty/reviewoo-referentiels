@@ -1,0 +1,45 @@
+# Compétence de CONTEXTE : le code se connecte à une base ou exécute des requêtes.
+schema: reviewoo/competence/v4
+id: data-acces-bdd
+revision: 4
+libelle: "Connexion à la base et lecture"
+description: "Connexion avec PDO ou JDBC, erreurs remontées par exceptions et lecture des résultats."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Accéder à une base de données depuis le code : se connecter, exécuter des requêtes, lire les
+    résultats et faire remonter les erreurs sous forme d'exceptions.
+  criteres_inclusion:
+    - "Connexion à une base ou exécution de requêtes par le code du projet (PDO, mysqli, JDBC)."
+  criteres_exclusion:
+    - "Base de données ou SQL mentionnés seulement dans un commentaire ou une documentation."
+    - "Fichier .sql de schéma sans code qui l'exécute."
+  preuves_implementation:
+    - "PDO configuré avec ERRMODE_EXCEPTION ; SQLException traitée en Java."
+    - "Résultats lus en tableaux associatifs ou en objets."
+  contre_indices:
+    - "Erreurs de connexion masquées (die, @, catch vide)."
+    - "Identifiants de connexion écrits en dur dans plusieurs fichiers."
+
+
+test:
+  cible: "Vérifier que la connexion signale ses erreurs et que les résultats sont récupérés dans la structure attendue."
+  aspects:
+    - id: connexion
+      libelle: "Connexion configurée"
+      cible: "La connexion (PDO avec ERRMODE_EXCEPTION, JDBC) fonctionne et remonte ses erreurs sous forme d'exceptions."
+      poids: 1
+    - id: recuperation
+      libelle: "Récupération"
+      cible: "Les lignes renvoyées sont complètes et exploitables (tableaux associatifs ou objets)."
+      poids: 2
+    - id: resultat-vide
+      libelle: "Résultat vide"
+      cible: "Une requête sans résultat est traitée sans erreur."
+      poids: 1
+  exemples_attendus:
+    - "lister les inscrits d'un événement, puis d'un événement sans inscrit"

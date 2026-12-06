@@ -1,0 +1,41 @@
+# Compétence de CONTEXTE : toute requête SQL exécutée met la compétence en jeu, même si elle est
+# bien protégée.
+schema: reviewoo/competence/v4
+id: secu-injection-sql
+revision: 4
+libelle: "Protection contre l'injection SQL"
+description: "Requêtes préparées et paramètres liés (PDO, PreparedStatement) pour toute valeur variable."
+langages: [php, java]
+
+referentiel:
+  bloc: B3
+
+contrat_detection:
+  intention_pedagogique: >-
+    Empêcher qu'une valeur saisie modifie la structure d'une requête SQL, en la transmettant
+    toujours comme paramètre lié.
+  criteres_inclusion:
+    - "Requête SQL exécutée par le code du projet, quelle que soit la façon dont ses valeurs sont transmises."
+  criteres_exclusion:
+    - "SQL présent seulement dans un commentaire, une documentation ou un fichier .sql de schéma."
+  preuves_implementation:
+    - "Requête préparée avec paramètres liés (prepare puis execute, PreparedStatement)."
+    - "Aucune variable concaténée dans le texte SQL."
+  contre_indices:
+    - "Variable concaténée ou interpolée dans une requête."
+    - "query() ou executeQuery() appelés avec une chaîne construite à partir d'une saisie."
+
+
+test:
+  cible: "Vérifier qu'une entrée malveillante ne modifie jamais la structure d'une requête SQL."
+  aspects:
+    - id: requetes-preparees
+      libelle: "Requêtes préparées"
+      cible: "Les valeurs variables sont transmises en paramètres liés, jamais concaténées."
+      poids: 2
+    - id: charge-neutralisee
+      libelle: "Charge neutralisée"
+      cible: "Une entrée contenant une injection (' OR '1'='1) est traitée comme une simple valeur."
+      poids: 3
+  exemples_attendus:
+    - "une recherche par nom avec une saisie contenant une apostrophe et une injection"

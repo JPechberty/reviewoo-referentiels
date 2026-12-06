@@ -1,0 +1,75 @@
+schema: reviewoo/parcours/v1
+id: bts-sio1-s2
+revision: 2
+libelle: "BTS SIO SLAM — 1re année, 2e semestre"
+description: "Socle algorithmique, programmation objet, accès aux données (PDO, JDBC), web PHP en MVC maison et sécurité des applications."
+langages: [php, java]
+
+competences:
+  # socle algorithmique (S1, consolidé)
+  - id: algo-variables-types
+    poids: 1
+  - id: algo-structures-controle
+    poids: 2
+  - id: algo-fonctions
+    poids: 2
+  - id: algo-collections
+    poids: 2
+  - id: algo-algorithmes-classiques
+    poids: 2
+
+  # programmation objet
+  - id: poo-classes-objets
+    poids: 3
+  - id: poo-encapsulation
+    poids: 3
+  - id: poo-heritage
+    poids: 3
+  - id: poo-polymorphisme
+    poids: 2
+  - id: poo-interfaces-abstraites
+    poids: 2
+  - id: poo-composition
+    poids: 2
+  - id: poo-typage
+    poids: 2
+  - id: poo-egalite-comparaison
+    poids: 2
+
+  # qualité
+  - id: qualite-gestion-erreurs
+    poids: 2
+  - id: qualite-organisation-code
+    poids: 2
+  - id: qualite-tests-unitaires
+    poids: 1
+
+  # accès aux données
+  - id: data-acces-bdd
+    poids: 3
+  - id: data-sql-crud
+    poids: 3
+  - id: data-repository
+    poids: 2
+
+  # web PHP
+  - id: archi-mvc
+    poids: 2
+  - id: web-routage
+    poids: 2
+  - id: web-templates
+    poids: 2
+  - id: web-formulaires
+    poids: 2
+  - id: web-sessions-cookies
+    poids: 2
+
+  # sécurité
+  - id: secu-injection-sql
+    poids: 3
+  - id: secu-xss
+    poids: 2
+  - id: secu-csrf
+    poids: 2
+  - id: secu-authentification
+    poids: 3

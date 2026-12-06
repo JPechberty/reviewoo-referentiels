@@ -1,0 +1,49 @@
+# Compétence de PRATIQUE : des tests écrits par l'étudiant.
+schema: reviewoo/competence/v4
+id: qualite-tests-unitaires
+revision: 4
+libelle: "Tests unitaires"
+description: "Tests unitaires écrits par l'étudiant (PHPUnit, JUnit 5), avec des cas normaux et des cas limites."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Écrire ses propres tests unitaires (PHPUnit, JUnit) qui vérifient des résultats précis, y
+    compris les cas limites et les cas d'erreur.
+  criteres_inclusion:
+    - "Classe de test écrite par l'étudiant, avec au moins une méthode de test (PHPUnit, JUnit)."
+  criteres_exclusion:
+    - "Dépendance de test déclarée sans aucun test écrit."
+    - "Tests fournis par une dépendance (vendor/)."
+  preuves_implementation:
+    - "Assertions précises (assertSame, assertEquals)."
+    - "Cas limites et cas d'erreur testés (expectException, assertThrows)."
+  contre_indices:
+    - "Test sans assertion."
+    - "Test qui affiche un résultat au lieu de le vérifier."
+
+
+test:
+  cible: "Vérifier, sans modifier le dépôt, que les tests de l'étudiant sont découverts, s'exécutent et vérifient des résultats précis."
+  aspects:
+    - id: decouverte
+      libelle: "Tests découverts"
+      cible: "Le lanceur découvre au moins un test unitaire de l'étudiant, hors tests générés par Reviewoo."
+      poids: 1
+    - id: execution
+      libelle: "Tests exécutables"
+      cible: "Les tests unitaires découverts s'exécutent et passent sur le code fourni."
+      poids: 2
+    - id: assertions
+      libelle: "Assertions significatives"
+      cible: "Au moins une assertion explicite compare un résultat observable à une attente précise."
+      poids: 2
+    - id: cas-limites
+      libelle: "Cas limites couverts"
+      cible: "Les cas limites et les cas d'erreur sont testés, pas seulement le cas nominal."
+      poids: 1
+  exemples_attendus:
+    - "exécuter les tests existants et vérifier qu'ils couvrent un cas nominal et un cas limite"

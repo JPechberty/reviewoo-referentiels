@@ -1,0 +1,19 @@
+# Catalogue officiel Reviewoo : compétences et parcours de 1re année de BTS SIO, option SLAM.
+# Ce fichier identifie le catalogue et porte ce que le moteur ne sait pas de lui : version
+# minimale du moteur, niveau proposé par défaut et libellés des domaines du formulaire.
+schema: reviewoo/catalogue/v1
+id: reviewoo-bts-sio-slam
+libelle: "Catalogue officiel Reviewoo — BTS SIO SLAM"
+moteur_min: "0.7.0"
+niveau_par_defaut: bts-sio1-s2
+
+# Libellé de chaque groupe de compétences dans le formulaire, par préfixe d'identifiant
+# (domaine-sujet). Un préfixe absent de cette liste va dans « Autres compétences ».
+domaines:
+  algo: "Socle algorithmique"
+  poo: "Programmation objet"
+  qualite: "Qualité du code"
+  data: "Données"
+  web: "Web"
+  archi: "Web"
+  secu: "Sécurité"

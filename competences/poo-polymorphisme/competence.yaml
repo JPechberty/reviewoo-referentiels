@@ -1,0 +1,55 @@
+# Compétence de PRATIQUE : l'usage même du mécanisme la met en jeu.
+#
+# Choix pédagogiques du contrat :
+#   - la seule redéfinition de toString, equals, hashCode, compareTo ou __toString ne suffit pas ;
+#   - une redéfinition ou une implémentation d'une méthode d'une classe ou interface DU PROJET suffit :
+#     avec la méthode d'origine, elle forme déjà deux comportements pour un même appel ;
+#   - instanceof seul ne met pas la compétence en jeu (c'est plutôt l'inverse du polymorphisme).
+schema: reviewoo/competence/v4
+id: poo-polymorphisme
+revision: 7
+libelle: "Polymorphisme"
+description: "Un même appel produit le comportement propre au type réel de l'objet."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Concevoir des classes dont un même appel produit un comportement adapté au type réel de l'objet,
+    pour traiter de façon uniforme des objets de types différents sans tester leur type.
+  criteres_inclusion:
+    - "Méthode redéfinie dans une classe du projet qui étend une autre classe du projet."
+    - "Méthode d'une interface ou d'une classe abstraite du projet implémentée par une classe du projet."
+  criteres_exclusion:
+    - "Redéfinition limitée à toString, equals, hashCode, compareTo ou __toString."
+    - "Classe qui étend ou implémente uniquement un type de bibliothèque, de framework ou du langage."
+    - "Test de type par instanceof sans méthode redéfinie ni implémentée."
+    - "Classe de test, ou mot-clé présent uniquement dans un commentaire ou une chaîne."
+  preuves_implementation:
+    - "Plusieurs classes sœurs redéfinissent la même méthode avec un comportement propre."
+    - "Une collection ou un paramètre typé par le parent ou l'interface reçoit des objets de types différents."
+    - "Un même appel, sans test de type, produit le comportement de chaque classe."
+  contre_indices:
+    - "Choix du comportement par instanceof, get_class ou un champ de type au lieu d'une redéfinition."
+    - "Redéfinition qui change la signature ou les garanties de la méthode parente."
+
+
+test:
+  cible: "Vérifier qu'un même contrat produit le comportement spécialisé de chaque réalisation."
+  aspects:
+    - id: redefinition
+      libelle: "Redéfinition effective"
+      cible: "L'appel sur une fille produit son comportement spécialisé."
+      poids: 1
+    - id: resolution-dynamique
+      libelle: "Résolution dynamique"
+      cible: "Une référence typée par le parent déclenche le comportement du type réel."
+      poids: 2
+    - id: contrat-preserve
+      libelle: "Contrat préservé"
+      cible: "La spécialisation conserve la signature et les garanties observables du parent."
+      poids: 1
+  exemples_attendus:
+    - "appliquer la même opération à un tableau d'objets de types différents"

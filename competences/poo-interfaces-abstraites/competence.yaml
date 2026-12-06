@@ -1,0 +1,47 @@
+# Compétence de PRATIQUE : un contrat déclaré ou réalisé dans le projet. Choix par défaut :
+# implémenter seulement une interface du langage (Comparable, JsonSerializable) ne compte pas.
+schema: reviewoo/competence/v4
+id: poo-interfaces-abstraites
+revision: 4
+libelle: "Interfaces et classes abstraites"
+description: "Contrats exprimés par une interface ou une classe abstraite, et leurs réalisations."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Exprimer un contrat par une interface ou une classe abstraite, puis le réaliser dans des classes
+    concrètes que le code client utilise à travers ce contrat.
+  criteres_inclusion:
+    - "Interface ou classe abstraite déclarée dans le projet."
+    - "Classe du projet qui implémente une interface du projet."
+  criteres_exclusion:
+    - "Classe qui n'implémente que des interfaces du langage (Comparable, Serializable, JsonSerializable, Countable)."
+    - "Mot interface présent seulement dans un commentaire ou un texte."
+  preuves_implementation:
+    - "Plusieurs classes concrètes réalisent le même contrat."
+    - "Paramètre ou attribut typé par l'interface plutôt que par une classe concrète."
+  contre_indices:
+    - "Classe abstraite sans aucune méthode abstraite."
+    - "Méthode du contrat implémentée vide ou qui lève une exception."
+
+
+test:
+  cible: "Vérifier que chaque réalisation respecte le contrat et que le contrat ne peut pas être instancié."
+  aspects:
+    - id: contrat-respecte
+      libelle: "Contrat respecté"
+      cible: "Chaque classe concrète implémente toutes les méthodes du contrat avec le comportement attendu."
+      poids: 2
+    - id: non-instanciable
+      libelle: "Abstraction protégée"
+      cible: "Une interface ou une classe abstraite ne peut pas être instanciée directement."
+      poids: 1
+    - id: usage-contrat
+      libelle: "Usage par le contrat"
+      cible: "Le code client accepte n'importe quelle réalisation via le type du contrat."
+      poids: 1
+  exemples_attendus:
+    - "plusieurs moyens de paiement qui implémentent la même interface"

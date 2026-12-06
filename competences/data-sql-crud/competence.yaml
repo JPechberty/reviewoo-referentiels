@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : des requêtes de modification écrites dans le code. Choix par défaut : un
+# fichier .sql de schéma ou de données ne compte pas.
+schema: reviewoo/competence/v4
+id: data-sql-crud
+revision: 4
+libelle: "Opérations CRUD"
+description: "Création, lecture, modification et suppression d'une entité en base."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Créer, lire, modifier et supprimer les données d'une entité en base, chaque opération
+    n'affectant que les lignes visées.
+  criteres_inclusion:
+    - "Requête INSERT, UPDATE ou DELETE écrite dans le code du projet."
+  criteres_exclusion:
+    - "Requêtes présentes uniquement dans un fichier .sql (schéma, jeu de données)."
+    - "Mot update, insert ou delete dans un commentaire ou un texte."
+  preuves_implementation:
+    - "UPDATE et DELETE restreints par une clause WHERE sur l'identifiant."
+    - "Identifiant de la ligne insérée récupéré (lastInsertId, getGeneratedKeys)."
+  contre_indices:
+    - "UPDATE ou DELETE sans WHERE."
+    - "Nombre de lignes affectées jamais vérifié."
+
+
+test:
+  cible: "Vérifier que chaque opération CRUD produit l'effet attendu en base, et seulement celui-là."
+  aspects:
+    - id: creation
+      libelle: "Création"
+      cible: "Une insertion crée exactement une ligne avec les valeurs fournies et renvoie son identifiant."
+      poids: 1
+    - id: lecture
+      libelle: "Lecture"
+      cible: "La lecture renvoie les bonnes lignes, par identifiant et en liste."
+      poids: 1
+    - id: ciblage
+      libelle: "Modification et suppression ciblées"
+      cible: "UPDATE et DELETE n'affectent que les lignes visées."
+      poids: 2
+  exemples_attendus:
+    - "modifier un événement sans toucher aux autres"

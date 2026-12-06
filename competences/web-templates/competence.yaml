@@ -1,0 +1,45 @@
+# Compétence de PRATIQUE : un gabarit séparé. Choix par défaut : une page qui calcule et affiche
+# dans le même fichier ne compte pas.
+schema: reviewoo/competence/v4
+id: web-templates
+revision: 3
+libelle: "Gabarits et affichage"
+description: "Gabarits inclus par le contrôleur, qui affichent les données reçues sans logique métier."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Séparer l'affichage dans des gabarits qui reçoivent les données déjà préparées et se contentent
+    de les afficher.
+  criteres_inclusion:
+    - "Gabarit (fichier de vue) du projet, inclus par le code pour afficher des données."
+  criteres_exclusion:
+    - "Page PHP qui calcule et affiche dans le même fichier, sans gabarit séparé."
+    - "Gabarits d'une dépendance (vendor/)."
+  preuves_implementation:
+    - "Données préparées par le contrôleur puis transmises au gabarit."
+    - "Liste vide prévue dans le gabarit."
+  contre_indices:
+    - "Requête SQL ou règle métier écrite dans le gabarit."
+
+
+test:
+  cible: "Vérifier que la logique est testable sans HTML et que le gabarit se contente d'afficher les données reçues."
+  aspects:
+    - id: logique-isolee
+      libelle: "Logique isolée"
+      cible: "Les données à afficher sont calculées par du code testable sans produire de HTML."
+      poids: 2
+    - id: rendu
+      libelle: "Rendu fidèle"
+      cible: "Le gabarit affiche les données transmises, y compris une liste vide."
+      poids: 1
+    - id: gabarit-passif
+      libelle: "Gabarit passif"
+      cible: "Le gabarit n'exécute ni requête SQL ni règle métier."
+      poids: 1
+  exemples_attendus:
+    - "une page qui liste des événements, avec et sans événement à afficher"

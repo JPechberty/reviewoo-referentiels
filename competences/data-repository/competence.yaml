@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : une classe dédiée à l'accès aux données. Choix par défaut : une classe
+# *Manager sans accès à une base ne compte pas.
+schema: reviewoo/competence/v4
+id: data-repository
+revision: 4
+libelle: "Classes d'accès aux données"
+description: "Une classe d'accès aux données (DAO, repository ou manager) par entité, qui hydrate des objets métier."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Regrouper l'accès aux données d'une entité dans une classe dédiée (DAO, repository, manager) qui
+    renvoie des objets métier.
+  criteres_inclusion:
+    - "Classe dédiée à l'accès aux données d'une entité (DAO, repository, manager) qui exécute des requêtes."
+  criteres_exclusion:
+    - "Classe *Manager sans accès à une base (session, fichiers, affichage)."
+    - "Classe d'accès aux données d'un framework installé (vendor/)."
+  preuves_implementation:
+    - "Lignes transformées en objets métier (FETCH_CLASS, hydratation)."
+    - "Une méthode par opération (trouver, lister, ajouter, supprimer)."
+  contre_indices:
+    - "Tableaux bruts renvoyés au lieu d'objets métier."
+    - "Requêtes dispersées hors de la classe d'accès."
+
+
+test:
+  cible: "Vérifier que les classes d'accès aux données offrent des méthodes fiables qui retournent des objets métier."
+  aspects:
+    - id: methodes
+      libelle: "Méthodes d'accès"
+      cible: "Les méthodes de la classe d'accès retournent les données attendues."
+      poids: 2
+    - id: hydratation
+      libelle: "Hydratation"
+      cible: "Les lignes sont transformées en objets métier (FETCH_CLASS, ResultSet vers objet ou correspondance manuelle), pas renvoyées brutes."
+      poids: 1
+    - id: objet-absent
+      libelle: "Objet absent"
+      cible: "Une recherche infructueuse retourne une valeur explicite (null), pas une erreur."
+      poids: 1
+  exemples_attendus:
+    - "trouver un utilisateur par e-mail, existant ou non"

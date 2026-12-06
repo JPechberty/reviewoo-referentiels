@@ -1,0 +1,58 @@
+# Compétence de PRATIQUE, exposée aux HOMONYMES (« min( » dans isAdmin(, .contains( sur une chaîne,
+# Math.max(a, b) sur deux valeurs).
+#
+# Choix pédagogiques du contrat :
+#   - une fonction de l'étudiant qui traite une collection compte, qu'elle soit écrite avec une boucle
+#     ou avec une fonction native (max, sort, array_filter, stream…) : les tests portent sur SA fonction
+#     et révèlent les cas limites (collection vide, doublons…) dans les deux cas ;
+#   - un appel natif isolé, sans traitement d'une collection du projet, ne compte pas.
+schema: reviewoo/competence/v4
+id: algo-algorithmes-classiques
+revision: 4
+libelle: "Algorithmes classiques"
+description: "Parcourir, rechercher, filtrer, compter, trouver un minimum ou un maximum, cumuler."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Écrire des traitements fiables sur une collection de données : rechercher, filtrer, compter, trouver
+    un extremum ou cumuler, y compris dans les cas limites.
+  criteres_inclusion:
+    - "Fonction ou méthode du projet qui recherche, filtre, compte, trie ou cumule les éléments d'une collection."
+    - "Fonction ou méthode du projet qui calcule le minimum, le maximum ou la moyenne d'une collection."
+  criteres_exclusion:
+    - "Identifiant qui contient seulement le texte cherché (isAdmin, setMax, getMinute…)."
+    - "Recherche dans une chaîne de caractères (sous-chaîne, caractère), sans collection."
+    - "Minimum ou maximum de deux valeurs isolées, par exemple Math.max(a, b)."
+    - "Classe de test, ou mot présent uniquement dans un commentaire ou une chaîne."
+  preuves_implementation:
+    - "Boucle qui parcourt la collection en tenant à jour un résultat (compteur, cumul, extremum)."
+    - "Fonction native appliquée à la collection (sort, max, array_filter, stream, Collections.max)."
+    - "Traitement explicite de la collection vide avant le calcul."
+  contre_indices:
+    - "Extremum initialisé à 0 ou à une valeur arbitraire plutôt qu'au premier élément."
+    - "Moyenne ou extremum calculé sans traiter la collection vide."
+    - "Tri ou filtre qui modifie la collection reçue alors que ce n'est pas son rôle."
+
+
+test:
+  cible: "Vérifier l'exactitude des algorithmes classiques sur des jeux de données variés, y compris les cas limites."
+  aspects:
+    - id: exactitude
+      libelle: "Résultat exact"
+      cible: "L'algorithme donne le bon résultat sur un jeu de données nominal."
+      poids: 2
+    - id: cas-limites
+      libelle: "Cas limites"
+      cible: "Collection vide, élément unique, doublons et valeurs négatives sont traités."
+      poids: 2
+    - id: non-destructif
+      libelle: "Données préservées"
+      cible: "L'algorithme ne modifie pas la collection reçue, sauf si c'est son rôle."
+      poids: 1
+  exemples_attendus:
+    - "trouver la note maximale et la moyenne d'une liste pouvant être vide"
+    - "compter les étudiants admis"

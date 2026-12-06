@@ -1,0 +1,51 @@
+# Compétence de PRATIQUE : une classe destinée à être instanciée. Choix par défaut : une classe qui
+# n'a que des membres statiques (Main, utilitaire) ne compte pas.
+schema: reviewoo/competence/v4
+id: poo-classes-objets
+revision: 4
+libelle: "Classes et objets"
+description: "Classes, constructeurs, instances qui communiquent, membres d'instance et membres statiques."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Modéliser des objets : une classe définit l'état et le comportement, le constructeur crée un
+    objet valide, et chaque instance garde son propre état.
+  criteres_inclusion:
+    - "Classe du projet destinée à être instanciée : elle déclare un état d'instance ou un constructeur."
+  criteres_exclusion:
+    - "Interface, énumération ou trait seuls."
+    - "Classe qui ne contient que des membres statiques (programme Main, classe utilitaire)."
+    - "Classe de test ou classe d'exception."
+  preuves_implementation:
+    - "Constructeur qui initialise tous les attributs."
+    - "Objets créés par new et utilisés à travers leurs méthodes."
+  contre_indices:
+    - "Attribut laissé non initialisé après la construction."
+    - "Membre statique utilisé pour un état propre à chaque objet."
+
+
+test:
+  cible: "Vérifier que les objets sont construits dans un état valide et que leurs méthodes agissent sur leur propre état."
+  aspects:
+    - id: construction
+      libelle: "Construction"
+      cible: "Le constructeur place l'objet dans un état valide : tous les attributs nécessaires sont initialisés."
+      poids: 2
+    - id: etat-propre
+      libelle: "État propre à l'instance"
+      cible: "Deux instances ont des états indépendants."
+      poids: 1
+    - id: methodes
+      libelle: "Méthodes"
+      cible: "Les méthodes, y compris __toString ou toString si elle existe, lisent et modifient l'état de l'objet comme attendu."
+      poids: 1
+    - id: statique
+      libelle: "Membres statiques"
+      cible: "Un membre statique est partagé par la classe, un membre d'instance reste propre à chaque objet."
+      poids: 1
+  exemples_attendus:
+    - "créer deux comptes et créditer l'un sans affecter l'autre"

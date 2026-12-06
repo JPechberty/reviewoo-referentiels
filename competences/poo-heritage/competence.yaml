@@ -1,0 +1,54 @@
+# Compétence de PRATIQUE : l'usage même du mécanisme la met en jeu.
+#
+# Choix pédagogiques du contrat :
+#   - seul compte l'héritage entre deux classes DU PROJET (spécialisation du domaine) ;
+#   - étendre Exception ou RuntimeException relève de qualite-gestion-erreurs ;
+#   - étendre une classe de framework ou de bibliothèque (Application, JFrame, TestCase,
+#     AbstractController…) ne compte pas : l'étudiant n'a pas conçu la hiérarchie.
+schema: reviewoo/competence/v4
+id: poo-heritage
+revision: 4
+libelle: "Héritage et redéfinition"
+description: "Spécialisation par extends, appel du parent et redéfinition de méthodes (@Override en Java)."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Factoriser l'état et le comportement communs dans une classe parente, puis les spécialiser dans des
+    classes filles sans dupliquer le code.
+  criteres_inclusion:
+    - "Classe du projet qui étend une autre classe du projet, ni importée d'une bibliothèque ni du langage."
+  criteres_exclusion:
+    - "Classe qui étend une exception du langage ou d'une bibliothèque (Exception, RuntimeException…)."
+    - "Classe qui étend une classe de framework ou de bibliothèque (Application, JFrame, TestCase…)."
+    - "Classe de test, quelle que soit la classe qu'elle étend."
+    - "Mot extends présent uniquement dans un commentaire, une chaîne, un générique ou une interface."
+  preuves_implementation:
+    - "Le constructeur de la fille appelle celui du parent (parent::__construct ou super(...))."
+    - "La fille ajoute un état ou un comportement propre sans recopier celui du parent."
+    - "Une méthode redéfinie réutilise la version du parent (parent:: ou super.) plutôt que de la recopier."
+  contre_indices:
+    - "Constructeur de la fille qui n'initialise pas la partie parente."
+    - "Méthodes ou attributs du parent recopiés à l'identique dans la fille."
+
+
+test:
+  cible: "Vérifier que la classe fille hérite du comportement commun et l'étend sans le dupliquer."
+  aspects:
+    - id: comportement-herite
+      libelle: "Comportement hérité"
+      cible: "Une méthode définie dans le parent est disponible et correcte sur la fille."
+      poids: 1
+    - id: construction-parent
+      libelle: "Construction du parent"
+      cible: "Le constructeur de la fille initialise aussi la partie parente (parent::__construct en PHP, super(...) en Java)."
+      poids: 2
+    - id: redefinition
+      libelle: "Redéfinition"
+      cible: "La fille redéfinit une méthode pour la spécialiser, en réutilisant parent:: ou super si besoin plutôt que de recopier."
+      poids: 1
+  exemples_attendus:
+    - "une classe Salarie et une classe Manager qui ajoute une prime"

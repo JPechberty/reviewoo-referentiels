@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : la classe définit elle-même son égalité ou son ordre.
+schema: reviewoo/competence/v4
+id: poo-egalite-comparaison
+revision: 2
+libelle: "Égalité et comparaison d'objets"
+description: "Redéfinition cohérente de equals et hashCode, et tri par Comparable ou Comparator."
+langages: [java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Définir l'égalité et l'ordre de ses objets : equals et hashCode cohérents pour les collections,
+    et un tri par Comparable ou Comparator.
+  criteres_inclusion:
+    - "Classe du projet qui redéfinit equals ou hashCode."
+    - "Classe du projet qui implémente Comparable, ou Comparator défini dans le projet."
+  criteres_exclusion:
+    - "Simple appel de equals ou compareTo sur des chaînes ou des types du langage."
+  preuves_implementation:
+    - "equals et hashCode fondés sur les mêmes attributs."
+    - "compareTo cohérent avec equals."
+  contre_indices:
+    - "equals redéfini sans hashCode."
+    - "Comparaison de nombres décimaux par soustraction dans compareTo."
+
+
+test:
+  cible: "Vérifier que deux objets de même contenu sont égaux pour equals, hashCode et les collections, et que le tri suit l'ordre défini."
+  aspects:
+    - id: egalite
+      libelle: "Égalité de contenu"
+      cible: "equals compare le contenu métier : deux objets aux mêmes valeurs sont égaux, l'égalité est symétrique et null donne faux."
+      poids: 2
+    - id: hashcode-coherent
+      libelle: "hashCode cohérent"
+      cible: "Deux objets égaux ont le même hashCode et sont reconnus dans un HashSet ou comme clé d'une HashMap."
+      poids: 1
+    - id: tri
+      libelle: "Ordre défini"
+      cible: "compareTo ou le Comparator ordonne les objets selon le critère prévu, y compris en cas d'égalité."
+      poids: 1
+  exemples_attendus:
+    - "deux étudiants de même numéro comptés une seule fois dans un HashSet"
+    - "trier des étudiants par moyenne décroissante"

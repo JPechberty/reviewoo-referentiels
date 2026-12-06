@@ -1,0 +1,50 @@
+# Compétence de CONTEXTE : le serveur reçoit des données envoyées par l'utilisateur. Choix par
+# défaut : un paramètre de navigation seul ($_GET['action'], ['page'], ['route']) ne compte pas.
+schema: reviewoo/competence/v4
+id: web-formulaires
+revision: 3
+libelle: "Formulaires et validation serveur"
+description: "Traitement des formulaires côté serveur : validation des données et messages d'erreur."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Traiter côté serveur les données envoyées par un formulaire : vérifier leur présence, leur
+    format et leur plage, et renvoyer un message d'erreur clair.
+  criteres_inclusion:
+    - "Traitement côté serveur de données envoyées par un formulaire ou une requête ($_POST, $_GET, filter_input)."
+  criteres_exclusion:
+    - "Formulaire HTML sans traitement PHP des données envoyées."
+    - "Paramètre de navigation seul ($_GET['action'], $_GET['page'], $_GET['route'])."
+  preuves_implementation:
+    - "Présence, format et plage vérifiés côté serveur (filter_var, ctype, expression régulière)."
+    - "Message d'erreur affiché à côté du champ concerné."
+  contre_indices:
+    - "Donnée utilisée sans aucune vérification."
+    - "Erreur PHP (Undefined index) sur une requête incomplète."
+
+
+test:
+  cible: "Vérifier qu'une soumission valide est traitée et qu'une soumission invalide ou incomplète est refusée avec un message."
+  aspects:
+    - id: soumission-valide
+      libelle: "Soumission traitée"
+      cible: "Une requête contenant des champs valides produit le traitement attendu."
+      poids: 2
+    - id: validation-serveur
+      libelle: "Validation serveur"
+      cible: "Les valeurs invalides (format, type, plage) sont refusées côté serveur avec un message, même si le contrôle HTML est contourné."
+      poids: 2
+    - id: champ-manquant
+      libelle: "Champ manquant"
+      cible: "Une requête incomplète ne provoque pas d'erreur PHP et renvoie le formulaire avec un message."
+      poids: 1
+    - id: methode
+      libelle: "Méthode HTTP"
+      cible: "Le traitement n'a lieu que sur la méthode prévue (POST pour une modification)."
+      poids: 1
+  exemples_attendus:
+    - "un formulaire d'inscription soumis avec un e-mail mal formé, puis sans e-mail"

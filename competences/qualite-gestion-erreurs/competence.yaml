@@ -1,0 +1,47 @@
+# Compétence de CONTEXTE : le code lève ou intercepte des exceptions. Choix par défaut : une
+# exception citée seulement dans une PHPDoc ou une Javadoc (@throws) ne compte pas.
+schema: reviewoo/competence/v4
+id: qualite-gestion-erreurs
+revision: 4
+libelle: "Exceptions"
+description: "Lever, propager et intercepter des exceptions, dont ses propres exceptions métier (vérifiées ou non en Java)."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Signaler une situation invalide par une exception adaptée, la propager ou l'intercepter là où
+    l'on peut agir, et libérer les ressources.
+  criteres_inclusion:
+    - "Code du projet qui lève une exception (throw) ou déclare sa propre classe d'exception."
+    - "Bloc try/catch qui traite une erreur dans le code du projet."
+  criteres_exclusion:
+    - "Exception citée seulement dans un commentaire ou une documentation (@throws)."
+    - "Gestion d'erreur d'une dépendance installée (vendor/)."
+  preuves_implementation:
+    - "Classe d'exception métier dédiée."
+    - "finally ou try-with-resources pour libérer une ressource."
+  contre_indices:
+    - "catch vide qui masque l'erreur."
+    - "Valeur spéciale (false, -1, null) retournée au lieu d'une exception."
+
+
+test:
+  cible: "Vérifier que les erreurs sont signalées par des exceptions adaptées et traitées au bon niveau."
+  aspects:
+    - id: signalement
+      libelle: "Erreur signalée"
+      cible: "Une situation invalide lève une exception plutôt que de retourner une valeur ambiguë."
+      poids: 2
+    - id: exceptions-metier
+      libelle: "Exceptions métier"
+      cible: "Les erreurs métier utilisent des classes d'exception dédiées, distinguables des erreurs techniques."
+      poids: 1
+    - id: traitement
+      libelle: "Traitement approprié"
+      cible: "L'exception est interceptée là où on peut agir, une erreur prévisible n'arrête pas le programme et les ressources sont libérées (finally, try-with-resources)."
+      poids: 1
+  exemples_attendus:
+    - "inscrire un participant à un événement complet"

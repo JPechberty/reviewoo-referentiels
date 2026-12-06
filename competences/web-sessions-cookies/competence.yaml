@@ -1,0 +1,44 @@
+# Compétence de CONTEXTE : le code lit ou écrit une session ou un cookie.
+schema: reviewoo/competence/v4
+id: web-sessions-cookies
+revision: 3
+libelle: "Sessions et accès protégé"
+description: "État conservé en session entre deux requêtes et pages réservées aux utilisateurs connectés."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Conserver un état entre deux requêtes par la session ou un cookie, protéger les pages réservées
+    et effacer l'état à la déconnexion.
+  criteres_inclusion:
+    - "Session ou cookie lus ou écrits par le code du projet."
+  criteres_exclusion:
+    - "Session ou cookie cités seulement dans un commentaire."
+  preuves_implementation:
+    - "Contrôle de la session en tête des pages réservées."
+    - "session_destroy et suppression du cookie à la déconnexion."
+  contre_indices:
+    - "Page réservée accessible sans contrôle."
+    - "Identifiant de session non régénéré après la connexion."
+
+
+test:
+  cible: "Vérifier que l'état est conservé entre requêtes, qu'une page protégée refuse un visiteur et que la déconnexion efface la session."
+  aspects:
+    - id: persistance
+      libelle: "État persistant"
+      cible: "Une valeur stockée en session lors d'une requête est retrouvée à la suivante."
+      poids: 2
+    - id: acces-protege
+      libelle: "Accès protégé"
+      cible: "Une page réservée refuse ou redirige un visiteur non connecté."
+      poids: 2
+    - id: destruction
+      libelle: "Déconnexion"
+      cible: "La déconnexion supprime les données de session."
+      poids: 1
+  exemples_attendus:
+    - "un panier conservé entre deux pages puis vidé à la déconnexion"

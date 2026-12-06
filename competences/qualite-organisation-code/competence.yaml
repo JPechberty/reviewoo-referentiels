@@ -1,0 +1,45 @@
+# Compétence de PRATIQUE : namespaces ou autoload.
+schema: reviewoo/competence/v4
+id: qualite-organisation-code
+revision: 2
+libelle: "Namespaces et autoload"
+description: "Code réparti en fichiers et namespaces, chargé par l'autoload PSR-4 de Composer plutôt que par des require manuels."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Organiser le code en fichiers et namespaces chargés automatiquement (autoload PSR-4 de
+    Composer), plutôt que par une suite de require.
+  criteres_inclusion:
+    - "Classes du projet déclarées dans des namespaces, ou chargées par un autoload (Composer PSR-4, spl_autoload_register)."
+  criteres_exclusion:
+    - "Dépendances installées dans vendor/."
+    - "Namespace cité seulement dans un commentaire."
+  preuves_implementation:
+    - "composer.json déclare autoload.psr-4."
+    - "Un fichier par classe, au chemin qui correspond à son namespace."
+  contre_indices:
+    - "Suite de require manuels pour charger les classes."
+    - "Fichier de classe qui affiche ou exécute du code au chargement."
+
+
+test:
+  cible: "Vérifier que chaque classe se charge par son nom complet, depuis le fichier attendu, sans require manuel."
+  aspects:
+    - id: chargement-autoload
+      libelle: "Chargement par l'autoload"
+      cible: "Chaque classe du dossier source se charge par l'autoload Composer à partir de son nom complet (class_exists renvoie vrai)."
+      poids: 2
+    - id: correspondance-psr4
+      libelle: "Correspondance PSR-4"
+      cible: "Le namespace et le nom de chaque classe correspondent à son chemin, selon la déclaration psr-4 de composer.json."
+      poids: 1
+    - id: chargement-sans-effet
+      libelle: "Chargement sans effet de bord"
+      cible: "Charger un fichier de classe n'affiche rien et n'exécute aucun traitement."
+      poids: 1
+  exemples_attendus:
+    - "charger App\\Model\\Etudiant sans require, depuis src/Model/Etudiant.php"

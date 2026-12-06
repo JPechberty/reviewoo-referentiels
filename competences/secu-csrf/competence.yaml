@@ -1,0 +1,50 @@
+# Compétence de CONTEXTE : une action qui modifie un état met la compétence en jeu, même sans
+# protection. Choix par défaut : le seul mot « csrf » ou « _token » ne suffit plus.
+schema: reviewoo/competence/v4
+id: secu-csrf
+revision: 3
+libelle: "Protection contre le CSRF"
+description: "Jeton de formulaire lié à la session pour toute action de modification."
+langages: [php]
+
+referentiel:
+  bloc: B3
+
+contrat_detection:
+  intention_pedagogique: >-
+    Protéger une action web qui modifie un état contre une requête forgée depuis un autre site,
+    lorsque le navigateur transmet automatiquement la session de l'utilisateur.
+  criteres_inclusion:
+    - "Action HTTP POST, PUT, PATCH ou DELETE qui crée, modifie ou supprime une donnée."
+    - "Formulaire destiné au navigateur qui crée, modifie ou supprime une donnée."
+    - "Point d'entrée qui modifie la session de l'utilisateur."
+  criteres_exclusion:
+    - "Formulaire de recherche ou de filtre envoyé en GET."
+    - "Configuration ou mention de CSRF sans action modificatrice associée."
+    - "Mot-clé présent uniquement dans un commentaire, une chaîne ou de la documentation."
+  preuves_implementation:
+    - "Génération d'un jeton aléatoire stocké en session."
+    - "Inclusion du jeton dans le formulaire ou la requête."
+    - "Comparaison du jeton reçu avec celui de la session avant toute modification."
+  contre_indices:
+    - "Action modificatrice qui ne vérifie aucun jeton."
+    - "Route explicitement exemptée de la protection."
+
+
+test:
+  cible: "Vérifier qu'une action de modification exige un jeton valide lié à la session."
+  aspects:
+    - id: jeton-requis
+      libelle: "Jeton exigé"
+      cible: "Une requête de modification sans jeton est refusée."
+      poids: 2
+    - id: jeton-verifie
+      libelle: "Jeton vérifié"
+      cible: "Un jeton invalide ou provenant d'une autre session est refusé."
+      poids: 2
+    - id: usage-normal
+      libelle: "Usage normal"
+      cible: "Une soumission avec le jeton valide est acceptée."
+      poids: 1
+  exemples_attendus:
+    - "supprimer un événement par une requête POST sans jeton"

@@ -1,0 +1,52 @@
+# Compétence de PRATIQUE : une fonction ou méthode qui reçoit des paramètres. Choix par défaut :
+# constructeurs, accesseurs (get, set, is), méthodes magiques, main et méthodes de test ne comptent
+# pas.
+schema: reviewoo/competence/v4
+id: algo-fonctions
+revision: 4
+libelle: "Fonctions"
+description: "Découpage du code en fonctions ou méthodes typées et réutilisables."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Découper le code en fonctions ou méthodes qui calculent un résultat à partir de leurs paramètres
+    et le retournent, pour pouvoir les réutiliser et les tester.
+  criteres_inclusion:
+    - "Fonction ou méthode du projet qui reçoit au moins un paramètre."
+  criteres_exclusion:
+    - "Constructeur, accesseur (get, set, is) ou méthode magique."
+    - "Point d'entrée main d'un programme Java."
+    - "Méthode de test."
+  preuves_implementation:
+    - "Valeur calculée retournée par return plutôt qu'affichée."
+    - "Paramètres et retour typés."
+  contre_indices:
+    - "Résultat affiché (echo, System.out) au lieu d'être retourné."
+    - "Résultat qui dépend d'une variable globale ou d'une saisie (readline, Scanner)."
+
+
+test:
+  cible: "Vérifier que les fonctions produisent le résultat attendu à partir de leurs seuls paramètres."
+  aspects:
+    - id: retour
+      libelle: "Valeur de retour"
+      cible: "La fonction retourne son résultat au lieu de l'afficher."
+      poids: 2
+    - id: parametres
+      libelle: "Paramètres utilisés"
+      cible: "Le résultat dépend des paramètres, ni de variables globales ni d'une saisie interne (readline, Scanner)."
+      poids: 2
+    - id: reutilisation
+      libelle: "Réutilisabilité"
+      cible: "Des appels successifs avec des entrées différentes donnent des résultats indépendants et corrects."
+      poids: 1
+    - id: passage-valeur
+      libelle: "Passage des paramètres"
+      cible: "Un tableau ou une collection reçus ne sont pas modifiés, sauf si c'est le rôle explicite de la fonction (passage par référence & en PHP)."
+      poids: 1
+  exemples_attendus:
+    - "une fonction de calcul de moyenne appelée sur plusieurs listes de notes"

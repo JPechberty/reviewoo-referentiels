@@ -1,0 +1,51 @@
+# Compétence de PRATIQUE : un tableau ou une collection construits par le projet. Choix par défaut :
+# lire une superglobale ne compte pas.
+schema: reviewoo/competence/v4
+id: algo-collections
+revision: 4
+libelle: "Tableaux et collections"
+description: "Tableaux indexés et associatifs en PHP ; tableaux, List, Set et Map génériques en Java : accès, parcours et fonctions natives."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Construire et manipuler des tableaux et des collections : ajouter, lire par index ou par clé,
+    parcourir, en anticipant les accès absents et les collections vides.
+  criteres_inclusion:
+    - "Tableau ou collection construit par le code du projet, puis lu, modifié ou parcouru."
+  criteres_exclusion:
+    - "Simple lecture d'une superglobale ($_GET, $_POST, $_SESSION, $_SERVER)."
+    - "Tableau ou collection présent uniquement dans un commentaire ou une chaîne."
+  preuves_implementation:
+    - "Accès protégé par isset, ??, array_key_exists, containsKey ou getOrDefault."
+    - "Parcours par foreach ou for-each."
+    - "Fonctions natives adaptées (count, in_array, array_map ; size, contains, Collections.sort)."
+  contre_indices:
+    - "Accès à un index ou une clé sans vérifier son existence."
+    - "Boucle for indexée qui dépasse la taille du tableau."
+
+
+test:
+  cible: "Vérifier l'accès, la modification et le parcours des tableaux et collections, y compris vides ou incomplets."
+  aspects:
+    - id: acces
+      libelle: "Accès et modification"
+      cible: "Les éléments sont lus et modifiés par index ou par clé sans erreur."
+      poids: 1
+    - id: parcours
+      libelle: "Parcours complet"
+      cible: "Le parcours (foreach, for-each ou Iterator) traite chaque élément une seule fois, y compris sur une collection vide."
+      poids: 2
+    - id: cle-absente
+      libelle: "Clé absente"
+      cible: "L'accès à une clé ou un index inexistant est anticipé (isset, ??, array_key_exists ; containsKey, getOrDefault)."
+      poids: 1
+    - id: fonctions-natives
+      libelle: "Fonctions natives"
+      cible: "Les fonctions et méthodes natives utilisées (count, in_array, array_map, sort ; size, contains, Collections.sort, streams) produisent le résultat attendu."
+      poids: 1
+  exemples_attendus:
+    - "regrouper des produits par catégorie dans un tableau associatif ou une Map"

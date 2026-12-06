@@ -1,0 +1,46 @@
+# Compétence de PRATIQUE : un contrôleur relie au moins deux couches. Choix par défaut : un dossier
+# de modèles ou de vues seul ne suffit pas.
+schema: reviewoo/competence/v4
+id: archi-mvc
+revision: 3
+libelle: "Architecture MVC"
+description: "MVC maison : modèle, vue et contrôleur séparés."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Séparer le modèle (données et règles), la vue (affichage) et le contrôleur (traitement de la
+    requête), pour que chaque couche puisse évoluer et être testée seule.
+  criteres_inclusion:
+    - "Contrôleur du projet qui utilise un modèle ou affiche une vue séparée."
+  criteres_exclusion:
+    - "Dossier de modèles ou de vues seul, sans contrôleur qui les relie."
+    - "Couches d'un framework installé (vendor/)."
+  preuves_implementation:
+    - "Modèle sans echo ni accès à $_GET ou $_POST."
+    - "Vue qui n'exécute aucune requête SQL."
+  contre_indices:
+    - "Requête SQL écrite dans une vue."
+    - "Contrôleur qui produit lui-même le HTML."
+
+
+test:
+  cible: "Vérifier que chaque couche joue son rôle et peut être testée séparément."
+  aspects:
+    - id: modele
+      libelle: "Modèle autonome"
+      cible: "Le modèle fonctionne sans requête HTTP ni affichage."
+      poids: 2
+    - id: controleur
+      libelle: "Contrôleur orchestrateur"
+      cible: "Le contrôleur reçoit la requête, appelle le modèle et transmet les données à la vue."
+      poids: 1
+    - id: vue
+      libelle: "Vue passive"
+      cible: "La vue n'accède pas directement à la base de données."
+      poids: 1
+  exemples_attendus:
+    - "afficher la liste des événements à venir"

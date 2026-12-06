@@ -1,0 +1,42 @@
+# Compétence de CONTEXTE : toute donnée variable affichée dans une page met la compétence en jeu,
+# même si elle est échappée.
+schema: reviewoo/competence/v4
+id: secu-xss
+revision: 3
+libelle: "Protection contre le XSS"
+description: "Échappement systématique des données affichées (htmlspecialchars)."
+langages: [php]
+
+referentiel:
+  bloc: B3
+
+contrat_detection:
+  intention_pedagogique: >-
+    Afficher toute donnée dynamique comme du texte, en l'échappant selon son contexte, pour qu'aucun
+    HTML ou JavaScript injecté ne s'exécute.
+  criteres_inclusion:
+    - "Affichage dans une page HTML d'une donnée variable (saisie, base de données, session)."
+  criteres_exclusion:
+    - "Affichage d'un texte fixe, sans variable."
+    - "Affichage cité seulement dans un commentaire."
+  preuves_implementation:
+    - "htmlspecialchars avec ENT_QUOTES à l'affichage."
+    - "Échappement aussi dans les attributs HTML."
+  contre_indices:
+    - "echo direct d'une donnée saisie."
+    - "Donnée échappée à l'enregistrement mais pas à l'affichage."
+
+
+test:
+  cible: "Vérifier qu'une donnée contenant du HTML ou du JavaScript est affichée comme du texte."
+  aspects:
+    - id: echappement
+      libelle: "Échappement en sortie"
+      cible: "Une valeur contenant <script> est rendue échappée."
+      poids: 3
+    - id: contextes
+      libelle: "Contextes d'affichage"
+      cible: "Les valeurs insérées dans un attribut HTML sont également échappées."
+      poids: 1
+  exemples_attendus:
+    - "un commentaire contenant une balise script, affiché sur la page publique"

@@ -1,0 +1,52 @@
+# Compétence de PRATIQUE : des types déclarés dans le code PHP. Choix par défaut : l'attribut HTML
+# readonly d'un champ ne compte pas.
+schema: reviewoo/competence/v4
+id: poo-typage
+revision: 3
+libelle: "Typage strict"
+description: "Typage strict des propriétés, paramètres et retours, promotion de propriétés, readonly et énumérations."
+langages: [php]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Déclarer les types des propriétés, paramètres et retours pour que PHP refuse les valeurs
+    invalides, et utiliser readonly et les énumérations à bon escient.
+  criteres_inclusion:
+    - "Propriété, paramètre ou type de retour déclaré dans le code du projet."
+    - "Énumération ou propriété readonly déclarée."
+  criteres_exclusion:
+    - "Attribut HTML readonly d'un champ de formulaire."
+    - "Type indiqué seulement dans un commentaire PHPDoc."
+  preuves_implementation:
+    - "declare(strict_types=1) en tête des fichiers."
+    - "Type nullable ?Type pour une valeur optionnelle."
+  contre_indices:
+    - "Paramètre sans type qui accepte n'importe quelle valeur."
+    - "Type de retour déclaré qui ne correspond pas à toutes les branches."
+
+
+test:
+  cible: "Vérifier que les types déclarés sont respectés et protègent contre les valeurs invalides."
+  aspects:
+    - id: types-declares
+      libelle: "Types déclarés"
+      cible: "Un argument du mauvais type provoque une TypeError."
+      poids: 2
+    - id: nullable
+      libelle: "Nullabilité explicite"
+      cible: "Une méthode qui peut ne rien retourner le déclare (?Type) et retourne null dans ce cas."
+      poids: 1
+    - id: retour-coherent
+      libelle: "Retour cohérent"
+      cible: "Le type de retour déclaré correspond à la valeur réellement retournée dans tous les cas."
+      poids: 1
+    - id: proprietes-typees
+      libelle: "Propriétés typées"
+      cible: "Les propriétés typées, y compris promues dans le constructeur, n'acceptent que des valeurs du type déclaré."
+      poids: 1
+  exemples_attendus:
+    - "appeler une méthode de calcul avec une chaîne au lieu d'un entier"
+    - "modifier une propriété readonly après construction"

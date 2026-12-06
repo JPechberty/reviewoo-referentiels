@@ -1,0 +1,49 @@
+# Compétence de CONTEXTE large : toute logique qui calcule, convertit ou compare des valeurs.
+schema: reviewoo/competence/v4
+id: algo-variables-types
+revision: 4
+libelle: "Variables, types et opérateurs"
+description: "Choix d'un type adapté, conversions explicites et comparaisons fiables (=== en PHP, equals en Java)."
+langages: [php, java]
+
+referentiel:
+  bloc: B2
+
+contrat_detection:
+  intention_pedagogique: >-
+    Manipuler des valeurs avec le type adapté : calculer, convertir explicitement et comparer de
+    façon fiable, sans se laisser piéger par le typage faible de PHP ni par l'égalité des objets en
+    Java.
+  criteres_inclusion:
+    - "Calcul, conversion ou comparaison de valeurs dans le code du projet."
+  criteres_exclusion:
+    - "Valeur seulement affichée ou transmise, sans calcul, conversion ni comparaison."
+    - "Code présent uniquement dans un commentaire ou une chaîne."
+  preuves_implementation:
+    - "Conversion explicite (intval, (int), Integer.parseInt, String.valueOf)."
+    - "Comparaison stricte === en PHP, equals() entre objets en Java."
+    - "Division entière explicite (intdiv, division de deux int)."
+  contre_indices:
+    - "Comparaison lâche == entre une chaîne et un nombre en PHP."
+    - "Chaînes ou objets comparés par == en Java."
+    - "Saisie utilisée dans un calcul sans conversion ni contrôle."
+
+
+test:
+  cible: "Vérifier que les calculs et conversions produisent la valeur et le type attendus, sans piège du typage faible."
+  aspects:
+    - id: calcul-correct
+      libelle: "Calcul correct"
+      cible: "Les opérations arithmétiques, dont la division entière, et la concaténation produisent le résultat attendu."
+      poids: 2
+    - id: conversion-types
+      libelle: "Conversions maîtrisées"
+      cible: "Les conversions explicites (chaîne vers nombre, nombre vers chaîne, transtypage) donnent le type et la valeur attendus."
+      poids: 1
+    - id: comparaisons-strictes
+      libelle: "Comparaisons fiables"
+      cible: "Les comparaisons utilisent l'opérateur adapté : === en PHP pour ne pas confondre 0, \"0\", \"\" et null, equals() pour comparer des objets en Java."
+      poids: 2
+  exemples_attendus:
+    - "calculer un total TTC à partir d'un prix HT reçu sous forme de chaîne"
+    - "distinguer une quantité égale à 0 d'une quantité absente"
